@@ -1,0 +1,44 @@
+:root{ --pink-1:#ffd1e8; --pink-2:#ff9ac2; --pink-3:#ff6fa8; --ink:#442233; --paper:#fff; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{ font-family:'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:linear-gradient(160deg, var(--pink-1), var(--pink-2)); min-height:100svh; overflow-x:hidden; }
+/* corazones */
+.hearts-bg::before,.hearts-bg::after{ content:'💗 💖 💝 💞 💓'; position:fixed; left:-12%; top:0; font-size:28px; line-height:2.2; opacity:.22; white-space:pre; animation:float 22s linear infinite; pointer-events:none; }
+.hearts-bg::after{ left:auto; right:-12%; opacity:.16; animation-duration:26s; }
+@keyframes float{ 0%{ transform:translateY(110%);} 100%{ transform:translateY(-110%);} }
+/* portada */
+.cover{ display:grid; place-items:center; padding: 40px 16px 24px; }
+.cover-card{ background: var(--paper); border-radius: 22px; padding: 28px 22px; text-align:center; width: min(560px, 92vw); box-shadow:0 18px 50px rgba(255, 0, 122, .22); }
+.cover-heart{ font-size: 40px; margin-bottom: 6px; }
+.btn-open{ margin-top: 10px; border:none; border-radius:14px; cursor:pointer; background:linear-gradient(180deg, var(--pink-3), #ff3e90); color:#fff; font-weight:900; padding:12px 18px; box-shadow:0 10px 28px rgba(255,62,144,.45); min-height:44px; min-width:44px; }
+/* carta */
+.hero{ text-align:center; padding:38px 16px 10px; }
+.hero h1{ margin:0; font-weight:900; font-size:clamp(26px, 5vw, 40px); }
+.sub{ margin:8px 0 6px; opacity:.85; }
+.scroll-hint{ opacity:.7; font-size:14px; }
+.container{ display:flex; justify-content:center; padding:10px 16px 70px; }
+.letter{ width:min(780px, 94vw); background:var(--paper); border-radius:22px; padding:28px 18px; box-shadow:0 20px 60px rgba(255,0,122,.22); }
+.letter p{ font-size:clamp(18px, 2.8vw, 20px); line-height:1.85; margin:18px 10px; }
+.polaroid{ width:min(46%, 260px); background:#fff; border-radius:14px; padding:10px 10px 14px; text-align:center; margin:18px; box-shadow:0 12px 28px rgba(0,0,0,.12); opacity:0; transform:translateY(40px) scale(.9) rotate(0deg); transition:transform .6s cubic-bezier(.2,.9,.3,1.4), opacity .6s ease; }
+.polaroid img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; display:block; }
+.polaroid figcaption{ font-size:14px; margin-top:8px; opacity:.8; }
+.reveal.left{ transform:translateY(40px) scale(.9) rotate(-6deg); }
+.reveal.right{ transform:translateY(40px) scale(.9) rotate(6deg); }
+.reveal.show{ opacity:1; transform:translateY(0) scale(1) rotate(0deg); }
+@media (min-width: 720px){ .letter{ columns:1; } .polaroid.left{ float:left; clear:left; } .polaroid.right{ float:right; clear:right; } }
+.end{ position:sticky; bottom:0; display:flex; gap:10px; justify-content:center; align-items:center; padding:8px 10px; backdrop-filter: blur(6px); }
+.btn-heart{ border:none; border-radius:14px; background:linear-gradient(180deg, var(--pink-3), #ff3e90); color:#fff; font-size:18px; font-weight:800; padding:10px 16px; cursor:pointer; box-shadow:0 10px 28px rgba(255, 62, 144, .45); min-height:44px; min-width:44px; }
+#confettiCanvas{ position:fixed; inset:0; pointer-events:none; z-index:5; }
+/* contador */
+.anniv{ margin:14px auto 4px; display:flex; gap:8px; justify-content:center; align-items:baseline; color:#7a2a53; background:rgba(255,255,255,.6); border:1px dashed #ff94c6; padding:10px 14px; border-radius:14px; width:fit-content; box-shadow:0 6px 18px rgba(255,0,122,.12); }
+.anniv .label{ opacity:.85; font-size:14px; }
+.anniv .days{ font-weight:900; font-size:clamp(22px, 4.6vw, 32px); color:#ff2e8a; }
+/* vista por defecto: solo portada */
+body[data-view="cover"] .hero,
+body[data-view="cover"] .container,
+body[data-view="cover"] .end,
+body[data-view="cover"] #confettiCanvas{ display:none !important; }
+/* responsivo extra */
+@media (max-width: 480px){ .letter p{ line-height:1.9; margin:16px 8px; } .polaroid{ width:88vw; margin:14px auto; } .anniv{ padding:8px 12px; gap:6px; } }
+@media (min-width: 720px){ .letter{ width: min(820px, 92vw); } .polaroid{ width: min(46%, 280px); } }
+@media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
